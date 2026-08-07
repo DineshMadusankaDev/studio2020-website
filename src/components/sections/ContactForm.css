@@ -1,0 +1,231 @@
+/* ============================================================
+   ContactForm — Section Component
+   Underline-only inputs, gold focus state, no filled boxes
+   Gold usage: focus underline, CTA button — within 5–8% rule
+   Error styling: grey/off-white — NO red anywhere
+   ============================================================ */
+
+/* ─── Section Shell ──────────────────────────────────────── */
+.contact {
+  background-color: var(--color-white);
+  padding-block: var(--section-padding-y);
+}
+
+/* ─── Inner Container ────────────────────────────────────── */
+.contact__inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--section-padding-x);
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: clamp(var(--space-12), 7vw, var(--space-24));
+  align-items: start;
+}
+
+/* ─── Left Column: Intro ─────────────────────────────────── */
+.contact__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  position: sticky;
+  top: var(--space-24);  /* stays in view while scrolling form */
+}
+
+.contact__intro-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-loose);
+  color: var(--color-grey-700);
+  max-width: 38ch;
+}
+
+/* Contact details under intro text */
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: var(--border-hairline);
+}
+
+.contact__detail-link {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  color: var(--color-grey-500);
+  text-decoration: none;
+  letter-spacing: var(--tracking-normal);
+  transition: color var(--transition-fast);
+}
+
+.contact__detail-link:hover {
+  color: var(--color-gold);
+}
+
+/* ─── Right Column: Form ─────────────────────────────────── */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ─── Field Row (two side by side on desktop) ────────────── */
+.contact__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+
+/* ─── Field Group (label + input) ────────────────────────── */
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-6);
+}
+
+/* ─── Field Label ────────────────────────────────────────── */
+.contact__label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-grey-500);
+  transition: color var(--transition-fast);
+}
+
+/* Label brightens to gold when its field is focused */
+.contact__field:focus-within .contact__label {
+  color: var(--color-gold);
+}
+
+/* ─── Input / Select / Textarea (underline-only style) ────── */
+.contact__input,
+.contact__select,
+.contact__textarea {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  color: var(--color-black);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-grey-100);
+  border-radius: 0;
+  outline: none;
+  width: 100%;
+  padding: var(--space-3) 0;
+  transition: border-color var(--transition-base);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Gold underline on focus — our only gold element in the form */
+.contact__input:focus,
+.contact__select:focus,
+.contact__textarea:focus {
+  border-bottom-color: var(--color-gold);
+}
+
+/* Placeholder text */
+.contact__input::placeholder,
+.contact__textarea::placeholder {
+  color: var(--color-grey-300);
+  font-weight: var(--weight-light);
+}
+
+/* Select arrow — custom SVG chevron via background */
+.contact__select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888882' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+  background-size: 16px;
+  padding-right: var(--space-6);
+}
+
+/* Select default empty option */
+.contact__select option[value=''] {
+  color: var(--color-grey-300);
+}
+
+/* Textarea */
+.contact__textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: var(--leading-normal);
+}
+
+/* ─── Error Message ──────────────────────────────────────── */
+/* Subtle grey styling — NO red/destructive colour */
+.contact__error {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: var(--weight-regular);
+  color: var(--color-grey-500);
+  letter-spacing: var(--tracking-normal);
+  min-height: var(--space-5);   /* prevents layout shift */
+}
+
+/* Field with error — underline darkens slightly, not red */
+.contact__field--error .contact__input,
+.contact__field--error .contact__select,
+.contact__field--error .contact__field--error .contact__textarea {
+  border-bottom-color: var(--color-grey-500);
+}
+
+/* ─── Submit Area ────────────────────────────────────────── */
+.contact__submit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding-top: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* ─── Confirmation Message (post-submit) ─────────────────── */
+.contact__confirm {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  color: var(--color-grey-500);
+  letter-spacing: var(--tracking-normal);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base);
+}
+
+.contact__confirm.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Loading state on the button ────────────────────────── */
+.contact__submit .btn--loading {
+  opacity: 0.65;
+  pointer-events: none;
+  animation: btnPulse 0.9s var(--ease-in-out) infinite;
+}
+
+@keyframes btnPulse {
+  0%, 100% { opacity: 0.65; }
+  50%       { opacity: 1; }
+}
+
+/* ─── Mobile — single column ─────────────────────────────── */
+@media (max-width: 767px) {
+  .contact__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .contact__intro {
+    position: static;
+  }
+
+  .contact__row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

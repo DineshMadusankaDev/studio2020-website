@@ -1,0 +1,57 @@
+/* ============================================================
+   SectionHeading — UI Component
+   Gold usage: eyebrow label text only — well within 5–8% rule
+   ============================================================ */
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Alignment variants */
+.section-heading--left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.section-heading--center {
+  align-items: center;
+  text-align: center;
+}
+
+/* ─── Eyebrow ────────────────────────────────────────────── */
+/* Gold text, small caps label — ~1-2 words, minimal area    */
+.section-heading__eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  line-height: var(--leading-snug);
+}
+
+/* ─── Title ──────────────────────────────────────────────── */
+.section-heading__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  color: var(--color-black);
+}
+
+/* ─── Underline accent — gold hairline below eyebrow ─────── */
+.section-heading__rule {
+  width: var(--space-12);
+  height: 1px;
+  background-color: var(--color-gold);
+  border: none;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.section-heading--center .section-heading__rule {
+  align-self: center;
+}

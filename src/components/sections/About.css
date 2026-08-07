@@ -1,0 +1,151 @@
+/* ============================================================
+   About — Section Component
+   Two-column: image left, text right — stacks on mobile
+   Gold usage: SectionHeading eyebrow/rule + credential tag border
+   ============================================================ */
+
+/* ─── Section Shell ──────────────────────────────────────── */
+.about {
+  background-color: var(--color-white);
+  padding-block: var(--section-padding-y);
+}
+
+/* ─── Inner Container ────────────────────────────────────── */
+.about__inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--section-padding-x);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(var(--space-12), 6vw, var(--space-24));
+  align-items: center;
+}
+
+/* ─── Image Column ───────────────────────────────────────── */
+.about__image-wrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+/* Real-color image — no filter */
+.about__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: none !important;
+  transition: transform var(--transition-slow);
+}
+
+.about__image-wrap:hover .about__image {
+  transform: scale(1.03);
+}
+
+/* Small floating gold-border credential badge */
+.about__badge {
+  position: absolute;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  background-color: var(--color-black);
+  border: var(--border-gold);
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.about__badge-name {
+  font-family: var(--font-serif);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-white);
+  line-height: var(--leading-snug);
+}
+
+.about__badge-cred {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-grey-300);
+  line-height: var(--leading-snug);
+}
+
+/* ─── Text Column ────────────────────────────────────────── */
+.about__text-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* Body paragraphs */
+.about__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.about__para {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-loose);
+  color: var(--color-grey-700);
+  max-width: 52ch;
+}
+
+/* Lead paragraph — slightly heavier */
+.about__para--lead {
+  font-weight: var(--weight-regular);
+  color: var(--color-black);
+}
+
+/* ─── Stats / Credential row ─────────────────────────────── */
+.about__stats {
+  display: flex;
+  gap: var(--space-10);
+  padding-top: var(--space-4);
+  border-top: var(--border-hairline);
+  flex-wrap: wrap;
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.about__stat-number {
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-medium);
+  color: var(--color-black);
+  line-height: 1;
+}
+
+.about__stat-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-grey-500);
+}
+
+/* ─── Mobile — single column ─────────────────────────────── */
+@media (max-width: 767px) {
+  .about__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  .about__image-wrap {
+    aspect-ratio: 3 / 2;  /* landscape crop on mobile — less tall */
+  }
+
+  .about__stats {
+    gap: var(--space-8);
+  }
+}

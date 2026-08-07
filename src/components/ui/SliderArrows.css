@@ -1,0 +1,60 @@
+/* ============================================================
+   SliderArrows — UI Component
+   Prev/Next arrow buttons for Embla sliders
+   Gold usage: border + icon — small elements, within 5–8% rule
+   ============================================================ */
+
+.slider-arrows {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ─── Arrow Button ───────────────────────────────────────── */
+.slider-arrow {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(184, 153, 106, 0.4);  /* --color-gold at 40% */
+  border-radius: 0;                             /* square — architectural */
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    border-color var(--transition-base),
+    background-color var(--transition-base);
+}
+
+.slider-arrow:hover:not(:disabled) {
+  border-color: var(--color-gold);
+  background-color: rgba(184, 153, 106, 0.08);
+}
+
+.slider-arrow:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.slider-arrow:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ─── SVG Arrow Icon ─────────────────────────────────────── */
+.slider-arrow svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--color-gold);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.slider-arrow:disabled svg {
+  stroke: var(--color-grey-500);
+}

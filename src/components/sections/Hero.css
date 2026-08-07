@@ -1,0 +1,229 @@
+/* ============================================================
+   Hero — Section Component
+   Full-viewport, real-color background image + dark overlay
+   Gold usage: CTA button (outline), scroll indicator line — tiny
+   ============================================================ */
+
+/* ─── Section Shell ──────────────────────────────────────── */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh; /* safe-area aware; falls back to 100vh */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ─── Background Image ───────────────────────────────────── */
+/* RULE: filter:none — image must stay full, real color        */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: var(--z-below);
+  filter: none !important;      /* enforces no-grayscale rule */
+  transform: scale(1.04);       /* slight over-scale prevents white edges on parallax */
+  will-change: transform;
+}
+
+/* ─── Dark Overlay ───────────────────────────────────────── */
+/* Soft-black at 62% — legibility without crushing the image  */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(17, 17, 17, 0.70) 0%,
+    rgba(17, 17, 17, 0.45) 55%,
+    rgba(17, 17, 17, 0.62) 100%
+  );
+}
+
+/* ─── Content Container ──────────────────────────────────── */
+.hero__content {
+  position: relative;
+  z-index: var(--z-raised);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--section-padding-x);
+  padding-top: var(--space-32);   /* clears fixed header (~80px) + breathing room */
+  padding-bottom: var(--space-20);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+/* ─── Eyebrow ────────────────────────────────────────────── */
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  opacity: 0;
+  animation: heroFadeUp 0.8s var(--ease-out-expo) 0.2s forwards;
+}
+
+.hero__eyebrow-line {
+  display: block;
+  width: var(--space-8);
+  height: 1px;
+  background-color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+/* ─── Headline ───────────────────────────────────────────── */
+/*
+   Fluid type: clamp(2.6rem, 7.5vw, 5.5rem)
+   375px  → 2.6rem  ≈ 41.6px  — fits comfortably on narrow phones
+   1440px → 5.5rem  ≈ 88px    — large editorial impact on desktop
+   Midpoint (760px) → ~57px via fluid calc
+*/
+.hero__headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 7.5vw, 5.5rem);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-white);
+  max-width: 14ch;              /* prevents overly long measure */
+  opacity: 0;
+  animation: heroFadeUp 0.9s var(--ease-out-expo) 0.4s forwards;
+}
+
+/* Italic emphasis on second line */
+.hero__headline em {
+  font-style: italic;
+  font-weight: var(--weight-regular);
+  color: var(--color-white-warm);
+}
+
+/* ─── Subheading ─────────────────────────────────────────── */
+.hero__sub {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-loose);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-grey-300);
+  max-width: 46ch;
+  opacity: 0;
+  animation: heroFadeUp 0.9s var(--ease-out-expo) 0.6s forwards;
+}
+
+/* ─── CTA Button wrapper ─────────────────────────────────── */
+.hero__cta-wrap {
+  margin-top: var(--space-4);
+  opacity: 0;
+  animation: heroFadeUp 0.9s var(--ease-out-expo) 0.8s forwards;
+}
+
+/* ─── Scroll Indicator ───────────────────────────────────── */
+.hero__scroll {
+  position: absolute;
+  bottom: var(--space-10);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-raised);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  opacity: 0;
+  animation:
+    heroFadeIn 0.7s var(--ease-out-expo) 1.2s forwards;
+}
+
+.hero__scroll-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-grey-300);
+  writing-mode: horizontal-tb;
+}
+
+/* Animated thin vertical line — gold, gently bobs */
+.hero__scroll-line {
+  display: block;
+  width: 1px;
+  height: var(--space-12);
+  background: linear-gradient(
+    to bottom,
+    var(--color-gold),
+    transparent
+  );
+  animation: scrollBob 1.8s var(--ease-in-out) 1.5s infinite;
+  transform-origin: top center;
+}
+
+/* ─── Keyframes ──────────────────────────────────────────── */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scrollBob {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 0.4;
+  }
+}
+
+/* ─── Reduced Motion Override ────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow,
+  .hero__headline,
+  .hero__sub,
+  .hero__cta-wrap,
+  .hero__scroll {
+    animation: none;
+    opacity: 1;
+  }
+
+  .hero__scroll-line {
+    animation: none;
+  }
+}
+
+/* ─── Mobile ─────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .hero__content {
+    padding-top: var(--space-24);
+    gap: var(--space-6);
+  }
+
+  .hero__scroll-label {
+    display: none; /* keep indicator minimal on small screens */
+  }
+}

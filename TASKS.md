@@ -1,0 +1,12 @@
+- [ ] Phase 0+1 — Project setup + design tokens
+- [ ] Phase 2+3 — UI components + layout (Header, MobileMenu, Footer)
+- [ ] Phase 4 — Hero
+- [ ] Phase 5 — About + Services (12-service grid)
+- [ ] Phase 6 — Studio Experience timeline (6 steps, display-only)
+- [ ] Phase 7 — Image Slider
+- [ ] Phase 8 — Video Slider
+- [ ] Phase 9 — Testimonial + Contact Form (WhatsApp)
+- [ ] Phase 10 — Responsive QA pass
+- [ ] Phase 11 — Performance + SEO polish
+- [ ] Content swap — real client content (see Content Bank doc)
+- [ ] Phase 12 — Deploy

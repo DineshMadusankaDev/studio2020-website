@@ -1,0 +1,215 @@
+/* ============================================================
+   StudioExperience — Section Component
+   Desktop: horizontal timeline, steps alternate above/below
+   Mobile:  vertical timeline, circle left, text right
+   Gold usage: circle ring, connector line, number text — all hairline
+   ============================================================ */
+
+/* ─── Section Shell ──────────────────────────────────────── */
+.experience {
+  background-color: var(--color-black);
+  padding-block: var(--section-padding-y);
+  overflow: hidden;
+}
+
+/* ─── Inner Container ────────────────────────────────────── */
+.experience__inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--section-padding-x);
+}
+
+/* ─── Section Heading wrapper ────────────────────────────── */
+.experience__heading {
+  margin-bottom: clamp(var(--space-16), 7vw, var(--space-24));
+}
+
+/* Override heading colours for dark background */
+.experience__heading .section-heading__title {
+  color: var(--color-white);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   DESKTOP HORIZONTAL TIMELINE (≥ 768px)
+   ──────────────────────────────────────────────────────────── */
+.experience__track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* The horizontal connector line — sits at the circle midpoint */
+.experience__track::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--space-10) / 2);          /* starts at centre of first circle */
+  right: calc(var(--space-10) / 2);         /* ends at centre of last circle    */
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--color-gold) 8%,
+    var(--color-grey-700) 40%,
+    var(--color-grey-700) 60%,
+    var(--color-gold) 92%,
+    transparent 100%
+  );
+  opacity: 0.5;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+/* ─── Each Step (desktop) ────────────────────────────────── */
+.experience__step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  gap: var(--space-6);
+}
+
+/* Alternating layout: odd steps → text ABOVE circle,
+                       even steps → text BELOW circle          */
+/* Default: text below circle (shared order) */
+.experience__step-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  max-width: 14ch;
+}
+
+/* Odd step: text above, then circle */
+.experience__step--above {
+  flex-direction: column-reverse;
+}
+
+/* ─── Circle Node ────────────────────────────────────────── */
+.experience__circle {
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-gold);
+  background-color: var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.experience__step:hover .experience__circle {
+  border-color: var(--color-gold-light);
+  box-shadow: 0 0 0 4px rgba(184, 153, 106, 0.12);
+}
+
+/* Gold serif number inside circle */
+.experience__circle-num {
+  font-family: var(--font-serif);
+  font-size: var(--text-label);
+  font-weight: var(--weight-regular);
+  color: var(--color-gold);
+  letter-spacing: var(--tracking-wide);
+  line-height: 1;
+  transition: color var(--transition-fast);
+}
+
+.experience__step:hover .experience__circle-num {
+  color: var(--color-gold-light);
+}
+
+/* ─── Step Title (desktop) ───────────────────────────────── */
+.experience__step-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-white);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* ─── Step Description (desktop) ────────────────────────── */
+.experience__step-desc {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-light);
+  color: var(--color-grey-500);
+  line-height: var(--leading-normal);
+}
+
+/* ─── CTA below timeline ─────────────────────────────────── */
+.experience__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(var(--space-16), 6vw, var(--space-24));
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MOBILE VERTICAL TIMELINE (< 768px)
+   ──────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  /* Remove the horizontal pseudo-element */
+  .experience__track::before {
+    display: none;
+  }
+
+  .experience__track {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  /* All steps: horizontal row — circle left, text right */
+  .experience__step,
+  .experience__step--above {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-6);
+    width: 100%;
+    padding: var(--space-6) 0;
+    text-align: left;
+  }
+
+  .experience__step-text {
+    align-items: flex-start;
+    text-align: left;
+    max-width: none;
+    flex: 1;
+  }
+
+  /* Vertical connector line between circles */
+  .experience__step + .experience__step {
+    position: relative;
+  }
+
+  .experience__step + .experience__step::before {
+    content: '';
+    position: absolute;
+    /* Sits above the circle of the current step, connecting to the one above */
+    top: 0;
+    left: calc(var(--space-10) / 2);    /* centred on the 40px circle */
+    width: 1px;
+    height: var(--space-6);             /* matches step padding */
+    background: linear-gradient(
+      to bottom,
+      var(--color-gold),
+      var(--color-grey-700)
+    );
+    opacity: 0.45;
+    transform: translateX(-50%);
+    z-index: 0;
+  }
+
+  /* Keep circle fixed size on mobile */
+  .experience__circle {
+    flex-shrink: 0;
+    margin-top: var(--space-1);        /* optically aligns with first text line */
+  }
+}

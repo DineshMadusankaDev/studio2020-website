@@ -1,0 +1,21 @@
+/* ============================================================
+   Divider — UI Component
+   Thin 1px horizontal rule — gold or grey variant
+   Gold usage: 1px line — negligible area, within 5–8% budget
+   ============================================================ */
+
+.divider {
+  width: 100%;
+  height: 1px;
+  border: none;
+  margin: 0;
+}
+
+.divider--gold {
+  background-color: var(--color-gold);
+  opacity: 0.6;
+}
+
+.divider--grey {
+  background-color: var(--color-grey-100);
+}
