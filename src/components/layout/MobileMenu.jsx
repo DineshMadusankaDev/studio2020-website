@@ -19,6 +19,16 @@ function MobileMenu({ isOpen, links, activeLink, onLinkClick, onClose }) {
       aria-modal="true"
       aria-label="Navigation menu"
     >
+      {/* Logo */}
+      <a href="#hero" className="mobile-menu__logo" aria-label="Studio 2020 Architects — Home">
+        <img
+          src="/images/icons/logo.png"
+          alt="Studio 2020 Architects"
+          className="mobile-menu__logo-img"
+          draggable="false"
+        />
+      </a>
+
       {/* Close button */}
       <button
         className="mobile-menu__close"

@@ -1,5 +1,6 @@
 // Studio 2020 Architects — Root Application Component
-import useScrollReveal from './hooks/useScrollReveal'
+import RevealSection from './components/ui/RevealSection'
+import ScrollProgressBar from './components/ui/ScrollProgressBar'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero'
@@ -10,21 +11,6 @@ import ImageSlider from './components/sections/ImageSlider'
 import VideoSlider from './components/sections/VideoSlider'
 import Testimonial from './components/sections/Testimonial'
 import ContactForm from './components/sections/ContactForm'
-
-/**
- * RevealSection — thin wrapper that applies the scroll-reveal hook
- * to any section, adding .reveal class + IntersectionObserver trigger.
- * `direction` maps to the CSS modifier class from animations.css.
- */
-function RevealSection({ children, direction = '', threshold, rootMargin }) {
-  const ref = useScrollReveal({ threshold, rootMargin })
-  const mod = direction ? ` reveal--${direction}` : ''
-  return (
-    <div ref={ref} className={`reveal${mod}`}>
-      {children}
-    </div>
-  )
-}
 
 function App() {
   return (
@@ -76,6 +62,9 @@ function App() {
 
       {/* Footer — always visible, no reveal needed */}
       <Footer />
+
+      {/* Scroll progress bar — fixed at viewport bottom, gold fill */}
+      <ScrollProgressBar />
     </>
   )
 }

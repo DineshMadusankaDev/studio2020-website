@@ -1,0 +1,32 @@
+/* ============================================================
+   ScrollProgressBar — UI Component
+   Fixed 2px bar at the bottom of the viewport, gold fill
+   Gold usage: the fill accent — a precise 2px hairline indicator,
+   consistent with the 5-8% gold usage rule (same category as
+   dividers and scroll indicators in Hero)
+   ============================================================ */
+
+/* ─── Track ──────────────────────────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: var(--z-toast);        /* above everything else */
+  background-color: rgba(255, 255, 255, 0.06); /* near-invisible track */
+  pointer-events: none;           /* never intercepts clicks/taps */
+  will-change: transform;
+}
+
+/* ─── Fill ───────────────────────────────────────────────── */
+.scroll-progress__fill {
+  height: 100%;
+  background-color: var(--color-gold);
+  transform-origin: left center;
+  /*
+   Width is set via inline style from JS — no CSS transition here
+   because rAF updates are already smooth and a CSS transition
+   would add lag behind the scroll position.
+  */
+}

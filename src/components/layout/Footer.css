@@ -55,13 +55,28 @@
 }
 
 /* ─── Contact Column ─────────────────────────────────────── */
-.footer__logo {
+/* Footer logo — image version */
+.footer__logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  margin-bottom: var(--space-3);
+}
+
+.footer__logo-img {
   display: block;
-  font-family: var(--font-serif);
-  font-size: var(--text-h4);
-  font-weight: var(--weight-medium);
-  color: var(--color-white);
-  margin-bottom: var(--space-2);
+  height: 40px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  object-position: left center;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity var(--transition-fast);
+}
+
+.footer__logo-link:hover .footer__logo-img {
+  opacity: 0.8;
 }
 
 .footer__tagline {

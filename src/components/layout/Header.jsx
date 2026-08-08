@@ -47,10 +47,14 @@ function Header() {
         className={`header ${isScrolled ? 'header--solid' : 'header--transparent'}`}
         role="banner"
       >
-        {/* Logo */}
+        {/* Logo — client image */}
         <a href="#hero" className="header__logo" aria-label="Studio 2020 Architects — Home">
-          <span className="header__logo-name">Studio 2020</span>
-          <span className="header__logo-tagline">Architects</span>
+          <img
+            src="/images/icons/logo.png"
+            alt="Studio 2020 Architects"
+            className="header__logo-img"
+            draggable="false"
+          />
         </a>
 
         {/* Desktop Navigation */}

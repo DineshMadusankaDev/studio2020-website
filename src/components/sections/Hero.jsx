@@ -21,7 +21,7 @@ function Hero() {
         alt="Luxury architectural interior by Studio 2020 Architects"
         className="hero__bg"
         loading="eager"
-        fetchpriority="high"
+        fetchPriority="high"
         draggable="false"
       />
 

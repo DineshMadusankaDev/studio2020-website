@@ -32,6 +32,27 @@
   transform: translateY(0);
 }
 
+/* ─── Logo ───────────────────────────────────────────────── */
+.mobile-menu__logo {
+  position: absolute;
+  top: var(--space-6);
+  left: var(--space-8);
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.mobile-menu__logo-img {
+  display: block;
+  height: 32px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  object-position: left center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 /* ─── Close Button ───────────────────────────────────────── */
 .mobile-menu__close {
   position: absolute;

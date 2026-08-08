@@ -30,7 +30,15 @@ function Footer() {
 
           {/* ── Column 1: Contact Info ── */}
           <div className="footer__col">
-            <span className="footer__logo">Studio 2020</span>
+            <a href="#hero" className="footer__logo-link" aria-label="Studio 2020 Architects — Back to top">
+              <img
+                src="/images/icons/logo.png"
+                alt="Studio 2020 Architects"
+                className="footer__logo-img"
+                draggable="false"
+                loading="lazy"
+              />
+            </a>
             <p className="footer__tagline">Architects &amp; Interior Design</p>
 
             <ul className="footer__contact-list" aria-label="Contact information">

@@ -35,31 +35,40 @@
   box-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
 }
 
-/* ─── Logo ───────────────────────────────────────────────── */
+/* ─── Logo — image ───────────────────────────────────────── */
 .header__logo {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
   flex-shrink: 0;
   text-decoration: none;
   line-height: 1;
 }
 
-.header__logo-name {
-  font-family: var(--font-serif);
-  font-size: var(--text-h4);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-white);
+/* Logo image: fixed height, auto width preserves aspect ratio */
+.header__logo-img {
+  display: block;
+  height: 36px;          /* comfortable against 72px header height */
+  width: auto;
+  max-width: 160px;       /* prevents very wide logos from pushing nav */
+  object-fit: contain;
+  object-position: left center;
+  /*
+   Transparent-state: the hero is dark so no filter needed.
+   If the logo colours ever clash with a light hero, uncomment:
+   filter: brightness(0) invert(1);
+  */
+  transition: opacity var(--transition-fast);
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.header__logo-tagline {
-  font-family: var(--font-sans);
-  font-size: var(--text-label);
-  font-weight: var(--weight-light);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--color-grey-300);
+.header__logo:hover .header__logo-img {
+  opacity: 0.85;
+}
+
+/* Compact size when header is solid (after scroll) */
+.header--solid .header__logo-img {
+  height: 32px;
 }
 
 /* ─── Desktop Nav ────────────────────────────────────────── */
