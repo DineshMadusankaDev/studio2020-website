@@ -42,6 +42,14 @@
   flex-shrink: 0;
   text-decoration: none;
   line-height: 1;
+  transition: opacity var(--transition-fast);
+}
+
+/* Hide entire header when mobile menu is open to prevent overlap/click blocking */
+.header.is-menu-open {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* Logo image: fixed height, auto width preserves aspect ratio */

@@ -11,8 +11,10 @@
   background-color: var(--color-white-warm);
   width: 100%;
   max-width: 860px;
-  max-height: 90vh;
+  max-height: 85vh;
+  max-height: 85dvh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0;
@@ -145,7 +147,8 @@
 @media (max-width: 767px) {
   .svc-modal__panel {
     grid-template-columns: 1fr;
-    max-height: 88vh;
+    max-height: 85vh;
+    max-height: 85dvh;
   }
 
   .svc-modal__image-wrap {
@@ -177,6 +180,7 @@
   .svc-modal__panel {
     max-width: 100%;
     max-height: calc(100vh - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
     border-radius: var(--radius-md);
   }
 }

@@ -32,6 +32,7 @@
   width: 100%;
   max-width: 90vw;
   max-height: 90vh;
+  max-height: 90dvh;
 }
 
 /* ─── Image Wrapper ──────────────────────────────────────── */
@@ -41,6 +42,7 @@
   height: auto;
   max-width: 90vw;
   max-height: 80vh;
+  max-height: 80dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -50,6 +52,7 @@
 .lightbox__image {
   max-width: 90vw;
   max-height: 80vh;
+  max-height: 80dvh;
   width: auto;
   height: auto;
   object-fit: contain;

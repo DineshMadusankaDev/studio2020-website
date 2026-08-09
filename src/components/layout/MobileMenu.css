@@ -8,6 +8,8 @@
 .mobile-menu {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: var(--z-overlay);
   background-color: var(--color-black);
   display: flex;

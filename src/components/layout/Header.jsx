@@ -44,7 +44,7 @@ function Header() {
   return (
     <>
       <header
-        className={`header ${isScrolled ? 'header--solid' : 'header--transparent'}`}
+        className={`header ${isScrolled ? 'header--solid' : 'header--transparent'} ${menuOpen ? 'is-menu-open' : ''}`}
         role="banner"
       >
         {/* Logo — client image */}
