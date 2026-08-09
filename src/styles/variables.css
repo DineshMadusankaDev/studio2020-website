@@ -20,18 +20,19 @@
      ────────────────────────────────────────────────────────── */
 
   /* Soft Black (primary text, nav, dark backgrounds) */
-  --color-black:        #111111;
-  --color-black-light:  #1C1C1C;
+  --color-black:        #0F0F0F;
+  --color-black-light:  #1A1A1A;
 
   /* Soft White (page background, card fills, headings on dark) */
-  --color-white:        #F5F4F0;
-  --color-white-warm:   #ECEAE3;
+  --color-white:        #F6F6F6;
+  --color-white-warm:   #EFEFEF;
 
-  /* Neutral Greys */
-  --color-grey-100:     #E8E6E0;   /* subtle dividers, borders */
-  --color-grey-300:     #C4C2BB;   /* disabled states, placeholders */
-  --color-grey-500:     #888882;   /* secondary body text, captions */
-  --color-grey-700:     #555550;   /* sub-headings, meta labels */
+  /* Refined Neutral Greys (5 steps) */
+  --color-grey-100:     #E2E2E2;   /* subtle dividers, borders */
+  --color-grey-300:     #C1C1C1;   /* disabled states, placeholders */
+  --color-grey-500:     #858585;   /* secondary body text, captions */
+  --color-grey-700:     #525252;   /* sub-headings, meta labels */
+  --color-grey-900:     #262626;   /* heavy borders, near-black */
 
   /* ── GOLD ACCENT ───────────────────────────────────────────
      5–8% USAGE RULE (from ARCHITECTURE.md):
@@ -40,9 +41,9 @@
      It must NEVER be used as a large fill or background.
      Treat every gold pixel as precious — use sparingly.
      ────────────────────────────────────────────────────────── */
-  --color-gold:         #B8996A;   /* primary muted gold accent    */
-  --color-gold-light:   #D4B98A;   /* hover / focus variant        */
-  --color-gold-dark:    #8F7347;   /* pressed / active variant     */
+  --color-gold:         #B08D55;   /* primary muted gold accent    */
+  --color-gold-light:   #CCAE7E;   /* hover / focus variant        */
+  --color-gold-dark:    #8F6E3C;   /* pressed / active variant     */
 
 
   /* ──────────────────────────────────────────────────────────

@@ -1,0 +1,102 @@
+/* ============================================================
+   IntroLoader — Brand Preloader
+   Fixed full-viewport overlay for initial session load.
+   Gold usage: "2020" wordmark
+   ============================================================ */
+
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999; /* Must sit above everything, including Header and Modals */
+  background-color: var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Prevent oversized arch from causing issues */
+  
+  /* Exit animation: smooth opacity fade (scale-out replaced by arch) */
+  opacity: 1;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.intro-loader.is-fading {
+  opacity: 0;
+  pointer-events: none; /* Instantly allow clicks beneath */
+}
+
+.intro-loader__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  /* Slight negative margin for optical vertical centering */
+  margin-top: -5vh;
+  
+  /* Prep for exit sequence */
+  position: relative;
+  z-index: 2; /* Keep text above the rising arch */
+  transform: scale(1);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.intro-loader__content.is-shrinking {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.intro-loader__word {
+  font-family: var(--font-serif);
+  font-size: clamp(var(--text-h2), 6vw, 4.5rem);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  line-height: 1;
+  
+  /* Entrance state */
+  opacity: 0;
+  transform: translateY(16px);
+  transition: 
+    opacity 0.4s ease, 
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.intro-loader__word.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Typography specifics ── */
+.intro-loader__word--1 {
+  color: var(--color-white);
+}
+
+.intro-loader__word--2 {
+  color: var(--color-gold);
+}
+
+/* ── Arch Silhouette ── */
+.intro-loader__arch {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: bottom center;
+  width: 200vw;
+  height: 120vh;
+  background-color: var(--color-gold);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  z-index: 1; /* Below text */
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.intro-loader__arch.is-rising {
+  transform: translateX(-50%) scaleY(1);
+}
+
+/* ── Mobile ── */
+@media (max-width: 479px) {
+  .intro-loader__content {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}

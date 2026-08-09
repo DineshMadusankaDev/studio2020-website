@@ -25,6 +25,8 @@ function MobileMenu({ isOpen, links, activeLink, onLinkClick, onClose }) {
           src="/images/icons/logo.png"
           alt="Studio 2020 Architects"
           className="mobile-menu__logo-img"
+          width="180"
+          height="44"
           draggable="false"
         />
       </a>

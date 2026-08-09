@@ -107,7 +107,7 @@
 
 .experience__step:hover .experience__circle {
   border-color: var(--color-gold-light);
-  box-shadow: 0 0 0 4px rgba(184, 153, 106, 0.12);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold) 12%, transparent);
 }
 
 /* Gold serif number inside circle */

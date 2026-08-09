@@ -53,6 +53,8 @@ function Header() {
             src="/images/icons/logo.png"
             alt="Studio 2020 Architects"
             className="header__logo-img"
+            width="180"
+            height="44"
             draggable="false"
           />
         </a>

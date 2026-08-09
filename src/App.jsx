@@ -12,9 +12,12 @@ import VideoSlider from './components/sections/VideoSlider'
 import Testimonial from './components/sections/Testimonial'
 import ContactForm from './components/sections/ContactForm'
 
+import IntroLoader from './components/experience/IntroLoader'
+
 function App() {
   return (
     <>
+      <IntroLoader />
       {/* Header is fixed/sticky — always visible, no reveal needed */}
       <Header />
 

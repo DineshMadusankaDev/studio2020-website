@@ -1,6 +1,8 @@
 /* ============================================================
    Hero — Section Component
-   Full-viewport, real-color background image + dark overlay
+   Full-viewport looping video background (falls back to image)
+   Fallbacks: prefers-reduced-motion → static image only
+              video onError          → static image shown via .is-visible
    Gold usage: CTA button (outline), scroll indicator line — tiny
    ============================================================ */
 
@@ -17,8 +19,21 @@
   overflow: hidden;
 }
 
-/* ─── Background Image ───────────────────────────────────── */
-/* RULE: filter:none — image must stay full, real color        */
+/* ─── Background Media — shared base ────────────────────── */
+/*
+   Both the fallback <img> and the <video> share these positioning
+   rules. Modifier classes control visibility stacking:
+
+   .hero__bg--image   z-index 0 (behind video)
+     default:   opacity 0  (hidden when video is playing)
+     .is-visible: opacity 1 (shown when reduced-motion or video error)
+
+   .hero__bg--video   z-index 1 (in front of image)
+     default:   visible  (plays normally)
+     .is-hidden: opacity 0 / pointer-events none (after onError)
+
+   RULE: filter:none on both — full real colour always.
+*/
 .hero__bg {
   position: absolute;
   inset: 0;
@@ -26,10 +41,36 @@
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  z-index: var(--z-below);
   filter: none !important;      /* enforces no-grayscale rule */
-  transform: scale(1.04);       /* slight over-scale prevents white edges on parallax */
   will-change: transform;
+}
+
+/* ─── Fallback Static Image ──────────────────────────────── */
+.hero__bg--image {
+  z-index: 0;                   /* behind the video */
+  opacity: 0;                   /* invisible by default — video covers it */
+  transition: opacity var(--transition-slow);
+  transform: scale(1.04);       /* matches previous over-scale */
+}
+
+/* Visible when: reduced-motion active OR video failed */
+.hero__bg--image.is-visible {
+  opacity: 1;
+}
+
+/* ─── Looping Video ──────────────────────────────────────── */
+.hero__bg--video {
+  z-index: 1;                   /* on top of static image */
+  opacity: 1;
+  transition: opacity var(--transition-slow);
+  /* Slight over-scale — same as the previous image treatment */
+  transform: scale(1.04);
+}
+
+/* Video hidden after onError triggers */
+.hero__bg--video.is-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ─── Dark Overlay ───────────────────────────────────────── */
@@ -38,7 +79,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 2;          /* above image (0) and video (1); below content (--z-raised) */
   background: linear-gradient(
     160deg,
     rgba(17, 17, 17, 0.70) 0%,
@@ -46,6 +87,7 @@
     rgba(17, 17, 17, 0.62) 100%
   );
 }
+
 
 /* ─── Content Container ──────────────────────────────────── */
 .hero__content {
@@ -202,6 +244,7 @@
 
 /* ─── Reduced Motion Override ────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  /* Stop all hero entrance animations */
   .hero__eyebrow,
   .hero__headline,
   .hero__sub,
@@ -214,6 +257,13 @@
   .hero__scroll-line {
     animation: none;
   }
+
+  /*
+    Video is not rendered at all in reduced-motion mode (controlled
+    in Hero.jsx via useReducedMotion hook), so no CSS needed here.
+    The static image .is-visible class is applied by the hook instead.
+    This comment is kept as documentation of the intent.
+  */
 }
 
 /* ─── Mobile ─────────────────────────────────────────────── */

@@ -1,31 +1,15 @@
 /* ============================================================
    Footer — Layout Component
-   Three columns: Contact | Social | Quick Nav
-   Gold usage: top divider line + social link hover underline
+   Two-tier layout: Brand/Links | Divider/Copyright
+   Gold usage: top divider line + link hover gold underlines
    ============================================================ */
 
 /* ─── Footer Shell ───────────────────────────────────────── */
 .footer {
   background-color: var(--color-black-light);
   color: var(--color-grey-300);
-  padding-top: 0; /* gold divider is the visual top edge */
+  padding-top: var(--space-12);
   padding-bottom: var(--space-8);
-}
-
-/* ─── Gold Top Divider ───────────────────────────────────── */
-.footer__divider {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--color-gold) 20%,
-    var(--color-gold) 80%,
-    transparent 100%
-  );
-  border: none;
-  margin: 0 0 var(--space-16) 0;
-  opacity: 0.55;
 }
 
 /* ─── Inner Container ────────────────────────────────────── */
@@ -35,39 +19,34 @@
   padding-inline: var(--section-padding-x);
 }
 
-/* ─── Three-Column Grid ──────────────────────────────────── */
-.footer__grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+/* ─── Top Tier ───────────────────────────────────────────── */
+.footer__top-tier {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   gap: var(--space-12);
-  margin-bottom: var(--space-16);
+  margin-bottom: var(--space-10);
 }
 
-/* ─── Column Shared ──────────────────────────────────────── */
-.footer__col-title {
-  font-family: var(--font-sans);
-  font-size: var(--text-label);
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-widest);
-  text-transform: uppercase;
-  color: var(--color-white);
-  margin-bottom: var(--space-6);
+/* ─── Brand & Contact (Left) ─────────────────────────────── */
+.footer__brand-contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
-/* ─── Contact Column ─────────────────────────────────────── */
-/* Footer logo — image version */
 .footer__logo-link {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-1);
 }
 
 .footer__logo-img {
   display: block;
-  height: 40px;
+  height: 40px; /* Slightly tighter */
   width: auto;
-  max-width: 160px;
+  max-width: 180px;
   object-fit: contain;
   object-position: left center;
   user-select: none;
@@ -80,18 +59,18 @@
 }
 
 .footer__tagline {
-  font-size: var(--text-label);
+  font-size: var(--text-body-sm);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--color-grey-500);
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-4); /* Tighter spacing */
 }
 
 .footer__contact-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-1); /* Tighter spacing */
 }
 
 .footer__contact-item {
@@ -100,39 +79,73 @@
   color: var(--color-grey-300);
 }
 
-.footer__contact-link {
-  color: var(--color-grey-300);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-.footer__contact-link:hover {
-  color: var(--color-gold);
-}
-
-/* ─── Social Column ──────────────────────────────────────── */
-.footer__social-list {
-  list-style: none;
+/* ─── Links Cluster (Right) ──────────────────────────────── */
+.footer__links-cluster {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  align-items: flex-end; /* Align right on desktop */
+  gap: var(--space-6);
+  padding-top: var(--space-2); /* visually align with logo/tagline */
 }
 
-.footer__social-link {
+.footer__nav-inline,
+.footer__social-inline {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.footer__social-inline {
+  gap: var(--space-6);
+}
+
+.footer__inline-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.footer__dot {
+  color: var(--color-grey-600);
+  font-size: var(--text-body-sm);
+  user-select: none;
+}
+
+/* ─── Links (Shared Gold Underline Hover Effect) ─────────── */
+.footer__contact-link,
+.footer__social-link,
+.footer__nav-link,
+.footer__credit-link {
   position: relative;
   display: inline-block;
   font-family: var(--font-sans);
   font-size: var(--text-body-sm);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wide);
   color: var(--color-grey-300);
   text-decoration: none;
   padding-bottom: 2px;
   transition: color var(--transition-fast);
 }
 
-/* Animated gold underline on hover */
-.footer__social-link::after {
+.footer__credit-link {
+  color: var(--color-grey-500);
+}
+
+.footer__social-link {
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+}
+
+.footer__nav-link {
+  letter-spacing: var(--tracking-normal);
+}
+
+.footer__contact-link::after,
+.footer__social-link::after,
+.footer__nav-link::after,
+.footer__credit-link::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -145,66 +158,69 @@
   transition: transform var(--transition-base);
 }
 
-.footer__social-link:hover {
+.footer__contact-link:hover,
+.footer__social-link:hover,
+.footer__nav-link:hover,
+.footer__credit-link:hover {
   color: var(--color-gold);
 }
 
-.footer__social-link:hover::after {
+.footer__contact-link:hover::after,
+.footer__social-link:hover::after,
+.footer__nav-link:hover::after,
+.footer__credit-link:hover::after {
   transform: scaleX(1);
 }
 
-/* ─── Quick Nav Column ───────────────────────────────────── */
-.footer__nav-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+/* ─── Bottom Tier: Divider & Copyright ───────────────────── */
+.footer__divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--color-gold) 20%,
+    var(--color-gold) 80%,
+    transparent 100%
+  );
+  border: none;
+  margin: 0 0 var(--space-8) 0;
+  opacity: 0.55;
 }
 
-.footer__nav-link {
-  font-family: var(--font-sans);
-  font-size: var(--text-body-sm);
-  color: var(--color-grey-300);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-  letter-spacing: var(--tracking-normal);
-}
-
-.footer__nav-link:hover {
-  color: var(--color-white);
-}
-
-/* ─── Copyright Bar ──────────────────────────────────────── */
 .footer__copyright {
-  border-top: var(--border-hairline);
-  padding-top: var(--space-8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-4);
-  flex-wrap: wrap;
   text-align: center;
 }
 
 .footer__copyright p {
   font-size: var(--text-body-sm);
   color: var(--color-grey-500);
-  max-width: none;
+  margin: 0;
   line-height: var(--leading-normal);
 }
 
-.footer__copyright span {
-  color: var(--color-grey-700);
-}
-
-/* ─── Mobile Breakpoint — single column ─────────────────── */
+/* ─── Mobile Breakpoint ──────────────────────────────────── */
 @media (max-width: 767px) {
-  .footer__grid {
-    grid-template-columns: 1fr;
+  .footer__top-tier {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: var(--space-10);
   }
 
-  .footer__divider {
-    margin-bottom: var(--space-10);
+  .footer__logo-img {
+    object-position: center;
+    margin: 0 auto;
+  }
+
+  .footer__links-cluster {
+    align-items: center;
+    padding-top: 0;
+    gap: var(--space-8);
+  }
+
+  .footer__nav-inline,
+  .footer__social-inline {
+    justify-content: center;
   }
 }

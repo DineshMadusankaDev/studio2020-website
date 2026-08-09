@@ -24,9 +24,13 @@ function ScrollProgressBar() {
     if (prefersReduced) return
 
     const updateProgress = () => {
-      const scrollTop    = window.scrollY || document.documentElement.scrollTop
-      const scrollHeight = document.documentElement.scrollHeight
-      const clientHeight = document.documentElement.clientHeight
+      const scrollTop    = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop
+      const scrollHeight = Math.max(
+        document.body.scrollHeight, document.documentElement.scrollHeight,
+        document.body.offsetHeight, document.documentElement.offsetHeight,
+        document.body.clientHeight, document.documentElement.clientHeight
+      )
+      const clientHeight = document.documentElement.clientHeight || window.innerHeight
       const scrollable   = scrollHeight - clientHeight
 
       if (scrollable <= 0) {

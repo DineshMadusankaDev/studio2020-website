@@ -41,10 +41,13 @@ function ContactForm() {
     const { name, value } = e.target
     setValues(prev => ({ ...prev, [name]: value }))
     // Clear error for this field as user types
-    if (errors[name]) {
-      setErrors(prev => { const next = { ...prev }; delete next[name]; return next })
-    }
-  }, [errors])
+    setErrors(prev => {
+      if (!prev[name]) return prev
+      const next = { ...prev }
+      delete next[name]
+      return next
+    })
+  }, [])
 
   /* ── Submit handler ────────────────────────────────────── */
   const handleSubmit = useCallback((e) => {

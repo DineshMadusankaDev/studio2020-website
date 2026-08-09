@@ -152,7 +152,7 @@
   align-items: center;
   justify-content: center;
   background: rgba(17, 17, 17, 0.6);
-  border: 1px solid rgba(184, 153, 106, 0.35); /* subtle gold ring */
+  border: 1px solid color-mix(in srgb, var(--color-gold) 35%, transparent); /* subtle gold ring */
   border-radius: var(--radius-full);
   cursor: pointer;
   color: var(--color-white);
@@ -172,7 +172,7 @@
 }
 
 .vid-slider__mute-btn:hover {
-  background: rgba(184, 153, 106, 0.2);
+  background: color-mix(in srgb, var(--color-gold) 20%, transparent);
   border-color: var(--color-gold);
   color: var(--color-gold);
 }

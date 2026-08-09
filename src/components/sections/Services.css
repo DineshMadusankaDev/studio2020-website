@@ -1,8 +1,9 @@
 /* ============================================================
    Services — Section Component
-   Grid layout: 4col desktop / 3col tablet / 2col mid / 1col mobile
-   Gold usage: hairline top-border per card + serif number label
-   NO filled card backgrounds — architectural restraint
+   Image-card tile grid: 4col desktop / 2col tablet / 1col mobile
+   Gold usage: arrow icon, tile hover hairline — 5-8% maximum
+   Interaction: click tile → ServiceModal (modal handles its own CSS)
+   NO filled backgrounds on tiles — clean, architectural restraint
    ============================================================ */
 
 /* ─── Section Shell ──────────────────────────────────────── */
@@ -18,114 +19,197 @@
   padding-inline: var(--section-padding-x);
 }
 
-/* ─── Heading wrapper ────────────────────────────────────── */
+/* ─── Heading Wrapper ────────────────────────────────────── */
 .services__heading {
   margin-bottom: clamp(var(--space-12), 5vw, var(--space-20));
 }
 
 /* ─── Grid ───────────────────────────────────────────────── */
 /*
-   Breakpoints:
-   ≥ 1024px → 4 columns  (3 items per row for 12 items = 3 rows)
-   ≥ 768px  → 3 columns
-   ≥ 520px  → 2 columns
-   < 520px  → 1 column
+   4 columns desktop ≥ 1024px
+   2 columns tablet  ≥ 520px
+   1 column  mobile  < 520px
 */
 .services__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-1) var(--space-8); /* tight row gap, generous col gap */
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-/* ─── Individual Service Card ────────────────────────────── */
-/* Minimal — no background fill, gold top-border only         */
+/* ─── List Item ──────────────────────────────────────────── */
 .services__item {
-  position: relative;
-  padding: var(--space-8) 0 var(--space-8) 0;
-  border-top: 1px solid var(--color-grey-100);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+}
+
+/* ─── Tile Button ────────────────────────────────────────── */
+.services__tile {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  border-right: 1px solid var(--color-grey-100);
+  border-bottom: 1px solid var(--color-grey-100);
+  position: relative;
   transition: border-color var(--transition-base);
-  cursor: default;
 }
 
-/* Gold hairline brightens on hover */
-.services__item:hover {
-  border-top-color: var(--color-gold);
+/* Left border for first tile in each row */
+.services__item:nth-child(4n+1) .services__tile {
+  border-left: 1px solid var(--color-grey-100);
 }
 
-/* ─── Serial Number ──────────────────────────────────────── */
-/* Small gold serif number — 01–12 */
-.services__number {
-  font-family: var(--font-serif);
-  font-size: var(--text-label);
-  font-weight: var(--weight-regular);
-  color: var(--color-gold);
-  letter-spacing: var(--tracking-wide);
-  line-height: 1;
-  transition: color var(--transition-fast);
+/* Top border for first row */
+.services__item:nth-child(-n+4) .services__tile {
+  border-top: 1px solid var(--color-grey-100);
 }
 
-/* ─── Service Title ──────────────────────────────────────── */
-.services__title {
-  font-family: var(--font-serif);
-  font-size: var(--text-h4);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-tight);
-  line-height: var(--leading-snug);
-  color: var(--color-black);
-  transition: color var(--transition-fast);
+/* Focus ring */
+.services__tile:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
+  z-index: 1;
 }
 
-.services__item:hover .services__title {
-  color: var(--color-black-light);
-}
-
-/* Subtle border-top extension on hover — a short gold line
-   that grows over the default grey, covering the top edge   */
-.services__item::before {
+/* Gold top hairline slides in on hover */
+.services__tile::before {
   content: '';
   position: absolute;
   top: -1px;
   left: 0;
-  height: 1px;
+  height: 2px;
   width: 0;
   background-color: var(--color-gold);
   transition: width var(--transition-slow);
+  z-index: 1;
 }
 
-.services__item:hover::before {
+.services__tile:hover::before {
   width: 100%;
 }
 
-/* ─── Description ────────────────────────────────────────── */
-.services__desc {
-  font-family: var(--font-sans);
-  font-size: var(--text-body-sm);
-  font-weight: var(--weight-light);
-  line-height: var(--leading-normal);
-  color: var(--color-grey-500);
-  max-width: 28ch;
+/* ─── Tile Image Wrapper ─────────────────────────────────── */
+.services__tile-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: var(--color-grey-100);
+  flex-shrink: 0;
 }
 
-/* ─── Tablet — 3 columns ─────────────────────────────────── */
+/* ─── Tile Image ─────────────────────────────────────────── */
+/* RULE: filter:none — full real colour always */
+.services__tile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: none !important;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.services__tile:hover .services__tile-image {
+  transform: scale(1.05);
+}
+
+/* ─── Tile Footer: title + arrow ─────────────────────────── */
+.services__tile-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5);
+  flex: 1;
+  background-color: var(--color-white-warm);
+  transition: background-color var(--transition-base);
+}
+
+.services__tile:hover .services__tile-footer {
+  background-color: var(--color-white);
+}
+
+/* ─── Tile Title ─────────────────────────────────────────── */
+.services__tile-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  color: var(--color-black);
+  flex: 1;
+  min-width: 0;
+}
+
+/* ─── Gold Arrow Icon ────────────────────────────────────── */
+.services__tile-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--color-gold);
+  transition: transform var(--transition-base);
+}
+
+.services__tile-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.services__tile:hover .services__tile-arrow {
+  transform: translateX(4px);
+}
+
+/* ─── Tile Hover Divider ─────────────────────────────────── */
+.services__tile-divider {
+  height: 1px;
+  width: 100%;
+  background: transparent;
+  transition: background var(--transition-base);
+}
+
+.services__tile:hover .services__tile-divider {
+  background: linear-gradient(
+    to right,
+    var(--color-gold) 0%,
+    transparent 100%
+  );
+}
+
+/* ─── Tablet — 2 columns ─────────────────────────────────── */
 @media (max-width: 1023px) {
   .services__grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-1) var(--space-6);
-  }
-}
-
-/* ─── Mid — 2 columns ────────────────────────────────────── */
-@media (max-width: 767px) {
-  .services__grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-1) var(--space-6);
   }
 
-  .services__desc {
-    max-width: none;
+  .services__item:nth-child(4n+1) .services__tile {
+    border-left: none;
+  }
+
+  .services__item:nth-child(-n+4) .services__tile {
+    border-top: none;
+  }
+
+  .services__item:nth-child(2n+1) .services__tile {
+    border-left: 1px solid var(--color-grey-100);
+  }
+
+  .services__item:nth-child(-n+2) .services__tile {
+    border-top: 1px solid var(--color-grey-100);
   }
 }
 
@@ -133,6 +217,25 @@
 @media (max-width: 519px) {
   .services__grid {
     grid-template-columns: 1fr;
-    gap: 0;
+  }
+
+  .services__item:nth-child(2n+1) .services__tile {
+    border-left: 1px solid var(--color-grey-100);
+  }
+
+  .services__item:nth-child(-n+2) .services__tile {
+    border-top: none;
+  }
+
+  .services__item:first-child .services__tile {
+    border-top: 1px solid var(--color-grey-100);
+  }
+
+  .services__tile-footer {
+    padding: var(--space-4) var(--space-4);
+  }
+
+  .services__tile-image-wrap {
+    aspect-ratio: 4 / 3;
   }
 }

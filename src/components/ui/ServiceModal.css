@@ -1,0 +1,182 @@
+/* ============================================================
+   ServiceModal — UI Component
+   Centered overlay dialog for service detail
+   Gold usage: close icon, eyebrow number, hairline rule — 5-8% max
+   Animation: CSS opacity + scale (no JS animation library)
+   ============================================================ */
+
+/* ─── Modal Panel ────────────────────────────────────────── */
+.svc-modal__panel {
+  position: relative;
+  background-color: var(--color-white-warm);
+  width: 100%;
+  max-width: 860px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+
+  /* Scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-grey-200) transparent;
+}
+
+/* ─── Close Button ───────────────────────────────────────── */
+.svc-modal__close {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 17, 17, 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  color: var(--color-black);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.svc-modal__close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.svc-modal__close:hover {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-white);
+}
+
+.svc-modal__close:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ─── Image (left column) ────────────────────────────────── */
+.svc-modal__image-wrap {
+  position: relative;
+  overflow: hidden;
+  /* Fills the entire left column height */
+  min-height: 340px;
+  background-color: var(--color-grey-100);
+}
+
+.svc-modal__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: none !important;   /* RULE: full real colour, always */
+  position: absolute;
+  inset: 0;
+}
+
+/* ─── Content (right column) ─────────────────────────────── */
+.svc-modal__content {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-10) var(--space-10) var(--space-10) var(--space-10);
+  /* Extra right padding so content doesn't crowd the close button */
+  padding-right: var(--space-16);
+  overflow-y: auto;
+}
+
+/* ─── Gold Number Eyebrow ────────────────────────────────── */
+.svc-modal__number {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--text-label);
+  font-weight: var(--weight-regular);
+  color: var(--color-gold);
+  letter-spacing: var(--tracking-widest);
+  margin-bottom: var(--space-3);
+}
+
+/* ─── Title ──────────────────────────────────────────────── */
+.svc-modal__title {
+  font-family: var(--font-serif);
+  font-size: clamp(var(--text-h3), 3vw, var(--text-h2));
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  color: var(--color-black);
+  margin-bottom: var(--space-6);
+}
+
+/* ─── Gold Hairline Rule ─────────────────────────────────── */
+.svc-modal__rule {
+  height: 1px;
+  width: 48px;
+  background-color: var(--color-gold);
+  margin-bottom: var(--space-6);
+  opacity: 0.7;
+}
+
+/* ─── One-line Summary ───────────────────────────────────── */
+.svc-modal__desc {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-normal);
+  color: var(--color-grey-700);
+  margin-bottom: var(--space-5);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* ─── Extended Text ──────────────────────────────────────── */
+.svc-modal__expanded {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-relaxed);
+  color: var(--color-grey-600);
+}
+
+/* ─── Tablet — stack image above content ─────────────────── */
+@media (max-width: 767px) {
+  .svc-modal__panel {
+    grid-template-columns: 1fr;
+    max-height: 88vh;
+  }
+
+  .svc-modal__image-wrap {
+    min-height: 240px;
+    position: relative;
+  }
+
+  .svc-modal__image {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    inset: auto;
+  }
+
+  .svc-modal__content {
+    padding: var(--space-8) var(--space-8) var(--space-8);
+    padding-right: var(--space-8);
+  }
+}
+
+/* ─── Mobile — centered modal ─────────────────────────────── */
+@media (max-width: 479px) {
+  .svc-modal-backdrop {
+    padding: var(--space-3);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .svc-modal__panel {
+    max-width: 100%;
+    max-height: calc(100vh - 1.5rem);
+    border-radius: var(--radius-md);
+  }
+}
