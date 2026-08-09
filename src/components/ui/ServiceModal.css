@@ -13,8 +13,7 @@
   max-width: 860px;
   max-height: 85vh;
   max-height: 85dvh;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0;
@@ -89,6 +88,8 @@
   /* Extra right padding so content doesn't crowd the close button */
   padding-right: var(--space-16);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  min-height: 0;
 }
 
 /* ─── Gold Number Eyebrow ────────────────────────────────── */
@@ -147,6 +148,7 @@
 @media (max-width: 767px) {
   .svc-modal__panel {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
     max-height: 85vh;
     max-height: 85dvh;
   }
